@@ -8,18 +8,19 @@ declare(strict_types=1);
 
 function validate_required(string $v): bool
 {
-    // TODO: return true when $v is not empty after trimming
-    return false;
+    return trim($v) !== '';
 }
 
 function validate_email(string $v): bool
 {
-    // TODO: return true when $v is a valid email address
-    return false;
+    return preg_match('/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/', $v) === 1;
 }
 
 function validate_length(string $v, int $min, int $max): bool
 {
-    // TODO: return true when mb_strlen($v) is within [$min, $max]
+    $len = mb_strlen($v);
+    if($len>=$min && $len<=$max)
+        {return true;}
+    else
     return false;
 }
