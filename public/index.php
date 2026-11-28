@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $errors['message'] = "Message is required (10-1000 characters)";
     }
 
-    // no errors -> redirect (PRG)
+
     if (empty($errors)) {
         header("Location: index.php?success=1");
         exit();
